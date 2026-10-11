@@ -110,4 +110,4 @@ docker build -t sundew:local .
 docker run -p 8080:8080 -v ./data:/app/data sundew:local
 ```
 
-The Dockerfile uses a multi-stage build on [Docker Hardened Images](https://docs.docker.com/dhi/) (`dhi.io/python:3.13-alpine`) with nonroot execution, no shell, and minimal attack surface.
+The Dockerfile uses a multi-stage build on `python:3.14-alpine` with nonroot execution (UID 65532), Alpine security updates applied at build time, and pip removed from the runtime image to minimize attack surface.
