@@ -22,7 +22,7 @@ services:
       - /tmp
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -39,7 +39,7 @@ Sundew's Docker image is hardened by default:
 | Property | Default |
 |---|---|
 | Root filesystem | Read-only (`--read-only`) |
-| User | Non-root, UID 1001 (`sundew`) |
+| User | Non-root, UID 65532 (`sundew`) |
 | Capabilities | None (`--cap-drop=ALL`) |
 | Writable paths | `./data/` only |
 | Health check | `/health` endpoint |
@@ -84,7 +84,7 @@ Before going live, verify:
     Root filesystem is read-only with only `./data/` writable.
   </Step>
   <Step title="Non-root execution">
-    Running as non-root user (UID 1001).
+    Running as non-root user (UID 65532).
   </Step>
   <Step title="No real credentials">
     No real API keys, tokens, or passwords anywhere in config or persona files.
@@ -105,7 +105,7 @@ Before going live, verify:
 
 ## Building from source
 
-```dockerfile
+```bash
 docker build -t sundew:local .
 docker run -p 8080:8080 -v ./data:/app/data sundew:local
 ```
